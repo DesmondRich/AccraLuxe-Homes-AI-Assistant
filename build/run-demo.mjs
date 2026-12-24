@@ -4,7 +4,7 @@ import core from './lead-core.cjs';
 const read=p=>readFileSync(new URL(p,import.meta.url),'utf8');
 const inventory=JSON.parse(read('./listings.demo.json')).listings;
 const schema=JSON.parse(read('../prompts/extraction_schema.json'));
-const prompt=read('../prompts/system_prompt_v1.md');
+const prompt=read('../prompts/system_prompt_v1_1.md');
 try{
  const input=JSON.parse(readFileSync(process.argv[2]||0,'utf8'));
  if(!input.session_id)input.session_id=randomUUID();

@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {parseCsv,auditInventory} from '../build/audit-private-inventory.mjs';
+const h=['listing_id','listing_type','property_type','bedrooms','area','sub_area','price','currency','price_basis','lease_months','upfront_total','bonus_months','status','country','is_sample','features'];
+const line=['L900','rent','house','3','Demo Area','Demo Subarea','1000','GHS','per_month','12','12000','0','available','Ghana','FALSE',''];
+const vh=['video_id','listing_id','title','video_url','status'];
+const vv=['V900','L900','3 bedroom tour','https://www.tiktok.com/@example/video/123','available'];
+const ca=['C900','rent','condo','2','Sample Area','Sample Subarea','1000','CAD','per_month','','','','available','Canada','TRUE',''];
+assert.deepEqual(parseCsv('a,b\r\n"1,000","quoted ""text"""\n'),[['a','b'],['1,000','quoted "text"']]);
+const clean=auditInventory([h,line],[h,ca],[vh,vv]);
+assert.equal(clean.counts.structurally_eligible_listings,2);
+const issue=auditInventory([h,line.map((v,i)=>i===12?'':i===10?'999':v)],[h,ca],[vh,vv.map((v,i)=>i===2?'2 bedroom tour':i===3?'https://example.com/':v)]);
+for(const code of ['status_missing','lease_arithmetic_invalid','video_url_invalid','title_bedroom_mismatch','canadian_payment_terms_require_review'])assert.ok(issue.flags.some(x=>x.code===code),code);
+assert.equal(issue.counts.structurally_eligible_listings,1);
+console.log('Private inventory audit: synthetic CSV and validation checks passed.');

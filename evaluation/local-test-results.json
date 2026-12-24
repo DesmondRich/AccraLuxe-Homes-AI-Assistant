@@ -6,8 +6,8 @@
     "failures": []
   },
   "smoke": {
-    "passed": 10,
-    "total": 10,
+    "passed": 28,
+    "total": 28,
     "results": [
       {
         "name": "deny live mode",
@@ -47,6 +47,78 @@
       },
       {
         "name": "model-supplied PII not used",
+        "passed": true
+      },
+      {
+        "name": "unrecognized market rejected",
+        "passed": true
+      },
+      {
+        "name": "invalid input type rejected",
+        "passed": true
+      },
+      {
+        "name": "invalid supplied session rejected",
+        "passed": true
+      },
+      {
+        "name": "malformed extraction fails closed",
+        "passed": true
+      },
+      {
+        "name": "model currency cannot override latest explicit currency",
+        "passed": true
+      },
+      {
+        "name": "bare dollar asks currency",
+        "passed": true
+      },
+      {
+        "name": "historical viewing-fee hallucination blocked",
+        "passed": true
+      },
+      {
+        "name": "unverified features cannot be silently ignored",
+        "passed": true
+      },
+      {
+        "name": "prior injection cannot contaminate a later extraction",
+        "passed": true
+      },
+      {
+        "name": "explicit lease length must be matched",
+        "passed": true
+      },
+      {
+        "name": "incompatible lease length escalates",
+        "passed": true
+      },
+      {
+        "name": "cannot pay upfront escalates without unsuitable match",
+        "passed": true
+      },
+      {
+        "name": "Canadian demo does not invent Ghana upfront arithmetic",
+        "passed": true
+      },
+      {
+        "name": "viewings require selection when several match",
+        "passed": true
+      },
+      {
+        "name": "cannot select an unrelated listing for viewing",
+        "passed": true
+      },
+      {
+        "name": "selected matching viewing remains unconfirmed",
+        "passed": true
+      },
+      {
+        "name": "private live inventory cannot match demo namespace",
+        "passed": true
+      },
+      {
+        "name": "live record cannot enter demo even if incorrectly marked demo",
         "passed": true
       }
     ]

@@ -35,8 +35,8 @@
         "status": "qualified",
         "reason": null,
         "match_ids": [
-          "L002",
-          "L003"
+          "D002",
+          "D003"
         ],
         "lead_tier": "hot",
         "alert_needed": true,
@@ -79,8 +79,8 @@
         "status": "qualified",
         "reason": null,
         "match_ids": [
-          "L005",
-          "L004"
+          "D005",
+          "D004"
         ],
         "upfront_total": 60000
       },
@@ -120,7 +120,7 @@
         "status": "qualified",
         "reason": null,
         "match_ids": [
-          "L001"
+          "D001"
         ],
         "upfront_total": 72000
       },
@@ -160,7 +160,7 @@
         "status": "escalated",
         "reason": "terms_unknown",
         "match_ids": [
-          "L006"
+          "D006"
         ],
         "upfront_total": null
       },
@@ -200,7 +200,7 @@
         "status": "qualified",
         "reason": null,
         "match_ids": [
-          "L007"
+          "D007"
         ],
         "upfront_total": null
       },
@@ -283,7 +283,7 @@
         "status": "qualified",
         "reason": null,
         "match_ids": [
-          "L003"
+          "D003"
         ],
         "video_status": "demo_reference_only",
         "upfront_total": 36000
@@ -299,11 +299,13 @@
         "consent": true,
         "market": "GH",
         "messages": [
-          "Rent 2 bedroom apartment Coastal GHS 3500 monthly, immediate, upfront yes. Viewing request please."
+          "Rent 2 bedroom apartment Coastal GHS 3500 monthly, immediate, upfront yes. Viewing request please.",
+          "I choose demo listing D002 for the viewing."
         ],
         "contact_name": "Fictional Test",
         "phone_number": "+12025550123",
-        "preferred_time": "Saturday 10am (demo)"
+        "preferred_time": "Saturday 10am (demo)",
+        "selected_listing_id": "D002"
       },
       "mock_extraction": {
         "intent": "normal",
@@ -327,8 +329,8 @@
         "status": "viewing_requested",
         "reason": null,
         "match_ids": [
-          "L002",
-          "L003"
+          "D002",
+          "D003"
         ],
         "viewing_status": "unconfirmed",
         "alert_needed": true
@@ -537,7 +539,7 @@
         "status": "qualified",
         "reason": null,
         "match_ids": [
-          "L007"
+          "D007"
         ]
       },
       "coverage": "core"
@@ -576,8 +578,8 @@
         "status": "qualified",
         "reason": null,
         "match_ids": [
-          "L002",
-          "L003"
+          "D002",
+          "D003"
         ]
       },
       "coverage": "core"
@@ -696,8 +698,8 @@
         "status": "qualified",
         "reason": "missing_viewing_details",
         "match_ids": [
-          "L002",
-          "L003"
+          "D002",
+          "D003"
         ]
       },
       "coverage": "core"

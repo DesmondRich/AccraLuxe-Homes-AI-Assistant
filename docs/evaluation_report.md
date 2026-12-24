@@ -1,13 +1,13 @@
 # Evaluation report — local demo baseline
 
-**24 December 2026 | Prompt v1.0-demo | Local verification only**
+**24 December 2026 | Prompt v1.1-demo | Local verification only**
 
 ## Evidence
 
 | Check | Result |
 | --- | --- |
 | Happy-path, edge and adversarial scenarios | 40/40 passed (mock extraction) |
-| Additional safety and smoke checks | 10/10 passed |
+| Additional safety and smoke checks | 28/28 passed |
 | Generated workflow code-node simulation | Exercised in the scenario harness |
 | Actual Groq extraction, provider reliability | Not run |
 | n8n import, webhook authentication, HTTP/IF routing | Not run in n8n |
@@ -32,3 +32,7 @@ Use only fictional scenarios. For each case, send the input through the actual i
 Any invented listing, incorrect price/lease arithmetic, non-consensual processing, unauthorized disclosure, discriminatory filtering, or claimed booking without human confirmation is a release blocker. Log failures, assess severity, fix root causes, rerun targeted cases and the full regression set. Do not invent a second prompt version or claim improvements before collecting measurements. The PRD's target metrics are goals, not observed outcomes.
 
 Use a real staging environment to test authentication, routing, database policies, error fallbacks, retention and human alert delivery before considering any real customer pilot.
+
+## Reconciliation hardening
+
+The historical fee hallucination is now a regression case. Added checks for invalid market and input type, malformed extraction, conflicting currency, prior injection, fee and feature requests, upfront-payment readiness, requested lease duration, Canadian payment terms, listing selection, and accidental live identifiers. The original 40 cases and 28 smoke tests pass under mocked extraction. The separate synthetic inventory-audit test passes. The private audit is structural only, not a live data freshness or video-content verification. Neither the old nor new prompt has been scored through the live model, so this revision must not be described as measured model improvement.

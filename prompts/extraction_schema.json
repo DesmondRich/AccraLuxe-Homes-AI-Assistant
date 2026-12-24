@@ -21,7 +21,9 @@
         "video_unknown",
         "terms_unknown",
         "identity_question",
-        "unsupported_language"
+        "unsupported_language",
+        "fees_unknown",
+        "features_unknown"
       ]
     },
     "inquiry_type": {

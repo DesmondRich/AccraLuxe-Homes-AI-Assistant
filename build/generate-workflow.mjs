@@ -4,7 +4,7 @@ import {resolve,dirname} from 'node:path';
 const here=dirname(fileURLToPath(import.meta.url));
 const read=p=>readFileSync(resolve(here,p),'utf8');
 const core=read('lead-core.cjs').replace(/\nmodule\.exports=.*;\s*$/,'');
-const prompt=read('../prompts/system_prompt_v1.md');
+const prompt=read('../prompts/system_prompt_v1_1.md');
 const schema=JSON.parse(read('../prompts/extraction_schema.json'));
 const inventory=JSON.parse(read('listings.demo.json')).listings;
 const code=(tail)=>core+'\n'+tail;

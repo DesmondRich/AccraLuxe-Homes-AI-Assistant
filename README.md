@@ -13,7 +13,7 @@ Real-estate agents receive repetitive questions about availability, location, bu
 - Explicit demo consent, risk routing, currency clarification and isolation of Canadian sample inventory.
 - Human-handoff and viewing-request signals only; no live booking, notifications or video delivery.
 - Importable inactive n8n workflow, fictional listings, optional sandbox Supabase schema and save helper.
-- 40 local policy scenarios and 10 additional smoke checks passed with mocked model extraction. No live model, n8n or database integration tests have been performed.
+- 40 local policy scenarios and 28 additional smoke checks passed with mocked model extraction. No live model, n8n or database integration tests have been performed.
 
 ## Repository map
 
@@ -24,10 +24,17 @@ Real-estate agents receive repetitive questions about availability, location, bu
 | [Portfolio case study](docs/case_study.md) | Product thinking, implementation and honest evidence |
 | [Workflow](build/n8n-lead-assistant-demo.json) | Inactive n8n import, with embedded policy and synthetic inventory |
 | [Policy engine](build/lead-core.cjs) | Deterministic matching, qualification and safe response functions |
+| [Private inventory audit](build/audit-private-inventory.mjs) | Local CSV screening for data-quality issues; no live inventory joins or links |
 | [Database schema](build/schema.sql) | Proposed restricted Supabase schema |
-| [Prompts](prompts/) | System prompt v1 and structured extraction schema |
+| [Prompts](prompts/) | Frozen v1, hardened v1.1 and structured extraction schema |
 | [Evaluation](evaluation/) | Forty scenarios, harness and reproducible local test results |
 | [Evaluation report](docs/evaluation_report.md) | Scope of verification and next evaluation steps |
+
+## Data source and safety boundary
+
+The private Google Sheets Listings Library is the live-business source of truth, not this repository. Fictional listing IDs begin with D (Ghana demo) or S (Canadian sample); do not join them to operational L/C IDs. Never upload live lead records, video links, private CSVs or API keys. The private inventory audit checks status, types, market, price/lease arithmetic and video metadata; it does not establish current availability or video content.
+
+The hardened demo refuses unverified fees and features, validates explicit currency and lease terms, and requires a valid property selection when several matches exist. Canadian sample payments are unverified; Ghana lease arithmetic is never applied to them. No real fees, contacts, video delivery, alerts or bookings are authorized.
 
 ## Quick local start
 
@@ -35,6 +42,7 @@ Requires Node.js 18+ (tested with Node.js 24). No dependencies or credentials ar
 
 ```sh
 node evaluation/run-tests.cjs
+node evaluation/inventory-audit-test.mjs
 ```
 
 For a controlled model-backed demo, follow the [deployment guide](docs/DEPLOYMENT.md). Use fictional data only. Do not activate the workflow publicly, use real customers' information, or commit credentials.

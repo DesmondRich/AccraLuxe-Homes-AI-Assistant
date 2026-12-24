@@ -1,6 +1,8 @@
 # Accra Luxe Homes AI Lead Assistant
 ## Product Requirements Document
 
+> **Implementation status — 24 December 2026:** This October PRD is the original Release 1 target, not a record of deployment. The private Drive Listings Library is the operational source of truth; the historical listing snapshot below is not current availability. The public repository uses independent fictional D/S IDs, no private sheet links, and an inactive English-text demo; the full WhatsApp, media, live inventory, alerts, persistence and pilot remain pending. The hardened v1.1-demo uses validated structured extraction, deterministic scoring and matching, fee/feature handoff, lease checks, explicit viewing selection, isolated Canadian samples and private CSV audit tooling. Local mocked verification: 40/40 scenarios and 28/28 additional smoke checks, plus a synthetic inventory-audit test. Actual provider, n8n import, database and business outcomes are unverified. See [Deployment guide](DEPLOYMENT.md) and [Evaluation report](evaluation_report.md).
+
 | Item | Detail |
 |------|--------|
 | Owner | Desmond |

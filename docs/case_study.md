@@ -13,7 +13,7 @@ The PRD defines the users, workflows, qualification rules, guardrails, acceptanc
 - Start with a credentialed inactive n8n workflow and a restricted optional database schema, then integrate live channels and inventory only after validation.
 
 ## Demonstrable artefacts
-A product requirements document, versioned prompt, structured response schema, generated n8n workflow, policy engine, synthetic inventory, database schema and evaluation suite. Local regression checks passed 40 scenarios and 10 smoke checks using mocked extraction.
+A product requirements document, versioned prompt, structured response schema, generated n8n workflow, policy engine, synthetic inventory, database schema and evaluation suite. Local regression checks passed 40 scenarios and 28 smoke checks using mocked extraction.
 
 ## Current status and evidence boundary
 The demo implementation is prepared, not deployed. Actual model extraction, n8n import, database access, channel integrations, real customer outcomes and timing metrics have not yet been validated. The PRD's expected business impact remains a hypothesis. The next milestone is a private, model-backed demo followed by staged end-to-end testing and a controlled pilot.

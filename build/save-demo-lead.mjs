@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs';
 try {
  const result=JSON.parse(readFileSync(process.argv[2]||0,'utf8'));
  if(result.is_test!==true||result.lead?.is_test!==true||result.lead?.consent_given!==true)throw new Error('Only consented synthetic demo results can be saved.');
+ if(result.prompt_version!=='v1.1-demo'||!['new','qualified','viewing_requested','escalated'].includes(result.status)||result.viewing_request?.status==='confirmed'||(result.matches||[]).some(m=>!m.is_demo||!(/^[DS]\d{3}$/).test(m.listing_id)||m.video_url!==null))throw new Error('Only unconfirmed v1.1 fictional demo results are accepted.');
  if(result.lead.input_type!=='text')throw new Error('Only text demo results can be saved by this helper.');
  if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(result.session_id||''))throw new Error('A UUID session_id is required.');
  if(!process.env.SUPABASE_URL||!process.env.SUPABASE_SERVICE_ROLE_KEY)throw new Error('Set the sandbox Supabase URL and server-only legacy service-role JWT locally.');

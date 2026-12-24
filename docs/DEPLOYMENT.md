@@ -37,7 +37,7 @@ curl --fail-with-body -X POST 'TEST_WEBHOOK_URL' \
   --data @build/example-request.json
 ```
 
-The expected response is a JSON object containing a demo notice, lead score and tier, inquiry fields, matching fictional listings and a video reference (not a real video). For this example, a correctly extracted inquiry should match L002 at GHS 3,500/month with 24 months upfront (GHS 84,000), plus the stated two bonus months. This is an expected result, not a live test record. Any model errors must return a safe fallback and no matches.
+The expected response is a JSON object containing a demo notice, lead score and tier, inquiry fields, matching fictional listings and a video reference (not a real video). For this example, a correctly extracted inquiry should match D002 at GHS 3,500/month with 24 months upfront (GHS 84,000), plus the stated two bonus months. This is an expected result, not a live test record. Any model errors must return a safe fallback and no matches.
 
 Repeat with consent set to false: the preflight must return `consent_required` without a model call. Test invalid credentials, a simulated pricing override attempt, a prompt-injection attempt, a Canadian sample market request and provider failure. Do not activate a public webhook.
 
@@ -55,7 +55,20 @@ unset GROQ_API_KEY
 
 No local environment file is loaded automatically. `.env.example` documents the needed variables; use shell environment variables or the n8n credential store. Each separate demo conversation should use a new UUID `session_id` (e.g. `uuidgen`); omitting it in the terminal runner generates one automatically. Send up to 16 user messages (each up to 1,200 characters) including relevant prior messages; the webhook is stateless and does not fetch history. The test caller provides `demo: true`, `consent: true`, an English text request and `market: "GH"` or `"CA_SAMPLE"`. Consent here is a demo flag, not a production consent or identity system. The model receives text for extraction; redaction is limited to obvious phone/email patterns, so never use real personal data. Structured fictional contact fields are only for illustrating unconfirmed viewing requests.
 
-## 4. Optional sandbox database
+## 4. Audit private inventory before any live integration
+
+The public demo has deliberately separate D/S fixture identifiers. Never copy the live Google Sheet, CSV exports, private video URLs, or Baseline data into the public repository or generated workflow. Keep the private Listings Library as the canonical source. Download its Ghana, Canada and Videos tabs as CSV files in a local ignored `private/` directory. Then run:
+
+```sh
+node evaluation/inventory-audit-test.mjs
+node build/audit-private-inventory.mjs private/Ghana.csv private/Canada.csv private/Videos.csv > private/inventory-audit.json
+```
+
+The audit flags missing/non-available status, unsupported property types, market/sample mismatch, malformed prices, invalid rent arithmetic, unresolved lease range, duplicate/orphan IDs, structurally invalid video URLs and bedroom/title mismatches. It never opens video links, emits them, or verifies actual availability, terms, media content or rights. Even structurally eligible rows still require an agent's current verification. Unknown status is not available. Canadian commercial listings stay out of residential scope; never apply Ghana annual upfront payments to Canadian samples.
+
+When several demo matches are shown, pass a fictional `selected_listing_id` (D/S namespace) only after the tester chooses one. It must be among the current matches. A handoff for unverified terms precludes creating a viewing request. Requests for unverified fees or mandatory amenities escalate; no payment is requested. The reply is plain text; scores and routing metadata are for an authorized operator, not customer-facing messages. The demo still has no production authentication, session ownership, payment, viewing confirmation, or private Sheets connection.
+
+## 5. Optional sandbox database
 
 Only after the test above succeeds:
 
@@ -71,7 +84,7 @@ unset SUPABASE_SERVICE_ROLE_KEY SUPABASE_URL
 
 Verify that only the allowed demo lead fields were written, no contact data or full transcript was stored, and no fake timestamps appear. The script upserts by session UUID. The workflow does not write to Supabase automatically. The purge function is provided but not scheduled; confirm a retention policy and test it in the sandbox before scheduling deletion.
 
-## 5. Before any pilot or deployment
+## 6. Before any pilot or deployment
 
 - [ ] Import the workflow successfully; test both branches, header rejection and provider error.
 - [ ] Run the live extraction model on all 40 scenarios; record failures, latency and cost. Do not claim accuracy or conversion improvements from mock tests.
