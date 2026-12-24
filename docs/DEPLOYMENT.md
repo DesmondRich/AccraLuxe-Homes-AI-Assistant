@@ -19,7 +19,7 @@ node build/generate-workflow.mjs
 node evaluation/run-tests.cjs
 ```
 
-Commit the regenerated JSON with the source changes after tests pass.
+Commit the regenerated JSON with the source changes after tests pass. For the optional observability variant, run `node build/generate-posthog-workflow.mjs` and `node evaluation/posthog-test.cjs` as well. See [PostHog setup and exercises](POSTHOG.md); the original workflow does not send telemetry.
 
 ## 2. Import the n8n workflow
 

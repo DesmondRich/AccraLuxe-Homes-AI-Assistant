@@ -11,6 +11,7 @@ Real-estate agents receive repetitive questions about availability, location, bu
 - Structured enquiry extraction using a versioned prompt and JSON schema (Groq API).
 - Deterministic lead scoring, filtering, lease arithmetic and response generation in JavaScript.
 - Explicit demo consent, risk routing, currency clarification and isolation of Canadian sample inventory.
+- Optional, inactive PostHog instrumentation for synthetic, explicitly opted-in test runs: metadata-only AI generation and product outcome events (local mock checks; no live connection verified).
 - Human-handoff and viewing-request signals only; no live booking, notifications or video delivery.
 - Importable inactive n8n workflow, fictional listings, optional sandbox Supabase schema and save helper.
 - 40 local policy scenarios and 28 additional smoke checks passed with mocked model extraction. No live model, n8n or database integration tests have been performed.
@@ -23,6 +24,8 @@ Real-estate agents receive repetitive questions about availability, location, bu
 | [Deployment guide](docs/DEPLOYMENT.md) | Local sandbox setup and remaining production gates |
 | [Portfolio case study](docs/case_study.md) | Product thinking, implementation and honest evidence |
 | [Workflow](build/n8n-lead-assistant-demo.json) | Inactive n8n import, with embedded policy and synthetic inventory |
+| [PostHog workflow](build/n8n-lead-assistant-posthog-demo.json) | Optional inactive instrumented demo; separate from the baseline |
+| [PostHog observability guide](docs/POSTHOG.md) | Setup, privacy boundaries, hands-on experiments and validation |
 | [Policy engine](build/lead-core.cjs) | Deterministic matching, qualification and safe response functions |
 | [Private inventory audit](build/audit-private-inventory.mjs) | Local CSV screening for data-quality issues; no live inventory joins or links |
 | [Database schema](build/schema.sql) | Proposed restricted Supabase schema |
@@ -43,7 +46,10 @@ Requires Node.js 18+ (tested with Node.js 24). No dependencies or credentials ar
 ```sh
 node evaluation/run-tests.cjs
 node evaluation/inventory-audit-test.mjs
+node evaluation/posthog-test.cjs
 ```
+
+For the optional PostHog sandbox, follow the [hands-on observability guide](docs/POSTHOG.md). Use a free test project and fictional requests only. The integration is tested locally with mocked provider responses, not live telemetry.
 
 For a controlled model-backed demo, follow the [deployment guide](docs/DEPLOYMENT.md). Use fictional data only. Do not activate the workflow publicly, use real customers' information, or commit credentials.
 

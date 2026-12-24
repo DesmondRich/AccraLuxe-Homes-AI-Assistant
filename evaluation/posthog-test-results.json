@@ -1,0 +1,6 @@
+{
+  "status": "passed",
+  "policy_scenarios": 40,
+  "checks": "opt-in, consent, demo-only, failure categorization, privacy allowlist, correlation, timing, endpoints and post-response routing",
+  "limits": "mocked local Code-node/HTTP request construction only; no live n8n, Groq or PostHog connection tested"
+}

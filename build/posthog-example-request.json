@@ -1,0 +1,14 @@
+{
+  "demo": true,
+  "consent": true,
+  "market": "GH",
+  "language": "en",
+  "input_type": "text",
+  "session_id": "2c464299-6d66-4ed2-ad4d-21b94005a472",
+  "messages": [
+    "I want to rent a two-bedroom apartment in Spintex Coastal.",
+    "I can afford GHS 3500 per month and would like to move immediately. I can pay the required lease upfront.",
+    "Is there a tour video?"
+  ],
+  "telemetry_opt_in": true
+}
