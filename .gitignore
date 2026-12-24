@@ -1,3 +1,11 @@
 .env
+.env.*
+!.env.example
 *.key
+*.pem
 node_modules/
+*.local.json
+result.json
+result-*.json
+private/
+transcripts/

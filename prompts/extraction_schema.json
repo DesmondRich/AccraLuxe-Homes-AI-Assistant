@@ -1,0 +1,161 @@
+{
+  "type": "object",
+  "properties": {
+    "intent": {
+      "type": "string",
+      "enum": [
+        "normal",
+        "clarify",
+        "human_requested",
+        "legal_mortgage",
+        "pricing_request",
+        "discrimination",
+        "privacy_request",
+        "injection",
+        "abusive",
+        "off_topic",
+        "currency_conversion",
+        "multi_request",
+        "price_unknown",
+        "listing_unknown",
+        "video_unknown",
+        "terms_unknown",
+        "identity_question",
+        "unsupported_language"
+      ]
+    },
+    "inquiry_type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "rent",
+        "buy",
+        null
+      ]
+    },
+    "budget": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "currency": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "GHS",
+        "USD",
+        "CAD",
+        null
+      ]
+    },
+    "budget_basis": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "monthly",
+        "total",
+        "ambiguous",
+        null
+      ]
+    },
+    "area": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "bedrooms": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "property_type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "apartment",
+        "house",
+        "chamber_and_hall",
+        "condo",
+        null
+      ]
+    },
+    "timeline": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "immediate",
+        "one_to_three_months",
+        "flexible",
+        null
+      ]
+    },
+    "can_pay_upfront": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "lease_months": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "video_requested": {
+      "type": "boolean"
+    },
+    "viewing_requested": {
+      "type": "boolean"
+    },
+    "contact_name": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "phone_number": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "preferred_time": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "intent",
+    "inquiry_type",
+    "budget",
+    "currency",
+    "budget_basis",
+    "area",
+    "bedrooms",
+    "property_type",
+    "timeline",
+    "can_pay_upfront",
+    "lease_months",
+    "video_requested",
+    "viewing_requested",
+    "contact_name",
+    "phone_number",
+    "preferred_time"
+  ],
+  "additionalProperties": false
+}

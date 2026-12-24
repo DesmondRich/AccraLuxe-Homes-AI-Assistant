@@ -1,39 +1,55 @@
-# Accra Luxe Homes AI Lead Assistant
+# Accra Luxe Homes — AI Lead Assistant
 
-## Overview
-An AI assistant on WhatsApp and the web that replies to property enquiries in under 60 seconds at any hour, qualifies the lead, scores it, sends the matching TikTok tour video, and hands hot leads to a human agent.
+**Status: text-only demo implementation; not deployed.** This portfolio project explores how an AI agent could reduce real-estate enquiry handling time while preserving accurate property information and human control of bookings.
 
-## Problem
-Accra Luxe Homes receives about 50 enquiries a month, mostly rentals, through WhatsApp, TikTok, and calls. Replies take 2 to 5 hours. Agents waste minutes searching their phones for the right tour video. Leads go to faster competitors.
+## Product problem
 
-## Solution
-A conversational AI built on Voiceflow, n8n, Supabase, Groq, and Gemini Flash. It qualifies renters and buyers, matches them to listings in Google Sheets, calculates the upfront lease total, sends the right TikTok video, logs everything, and alerts agents on Discord when a lead is hot.
+Real-estate agents receive repetitive questions about availability, location, budget, rent terms and viewing arrangements. The intended product captures requirements, matches verified inventory, qualifies leads, and hands off sensitive or complex enquiries to an agent. The PRD documents the broader WhatsApp-first vision.
 
-## Key Features
-- WhatsApp and web chat conversations
-- Qualification for rent and buy
-- Automatic listing and video matching
-- Upfront lease total calculated by n8n, not the AI model
-- Lead scoring from 0 to 100 with hot, warm, and cold tiers
-- Discord alerts for hot leads within 1 minute
-- English voice note transcription and screenshot understanding
-- Full guardrails and human handoff with reason codes
-- Supabase logging with a 90 day retention rule
+## What is implemented
 
-## Success Metrics
-- First response time: under 60 seconds
-- Rental qualification handled without a human: 80 percent
-- Time from qualification to video sent: under 2 minutes
-- Qualified lead rate: 20 percent higher than baseline
-- Hot leads reach an agent: Discord alert within 1 minute
+- Structured enquiry extraction using a versioned prompt and JSON schema (Groq API).
+- Deterministic lead scoring, filtering, lease arithmetic and response generation in JavaScript.
+- Explicit demo consent, risk routing, currency clarification and isolation of Canadian sample inventory.
+- Human-handoff and viewing-request signals only; no live booking, notifications or video delivery.
+- Importable inactive n8n workflow, fictional listings, optional sandbox Supabase schema and save helper.
+- 40 local policy scenarios and 10 additional smoke checks passed with mocked model extraction. No live model, n8n or database integration tests have been performed.
 
-## Out of Scope
-- No legal or mortgage advice
-- No price negotiation or discounts
-- No payment collection
-- No confirming viewing times
-- No currency conversion
-- No filtering by ethnicity, religion, or nationality
+## Repository map
 
-## Full Document
-[View the full PRD here](docs/PRD.md)
+| File or folder | Purpose |
+| --- | --- |
+| [Product requirements](docs/PRD.md) | Original product scope, acceptance criteria and planned metrics |
+| [Deployment guide](docs/DEPLOYMENT.md) | Local sandbox setup and remaining production gates |
+| [Portfolio case study](docs/case_study.md) | Product thinking, implementation and honest evidence |
+| [Workflow](build/n8n-lead-assistant-demo.json) | Inactive n8n import, with embedded policy and synthetic inventory |
+| [Policy engine](build/lead-core.cjs) | Deterministic matching, qualification and safe response functions |
+| [Database schema](build/schema.sql) | Proposed restricted Supabase schema |
+| [Prompts](prompts/) | System prompt v1 and structured extraction schema |
+| [Evaluation](evaluation/) | Forty scenarios, harness and reproducible local test results |
+| [Evaluation report](docs/evaluation_report.md) | Scope of verification and next evaluation steps |
+
+## Quick local start
+
+Requires Node.js 18+ (tested with Node.js 24). No dependencies or credentials are needed for the mocked tests.
+
+```sh
+node evaluation/run-tests.cjs
+```
+
+For a controlled model-backed demo, follow the [deployment guide](docs/DEPLOYMENT.md). Use fictional data only. Do not activate the workflow publicly, use real customers' information, or commit credentials.
+
+## Architecture (demo)
+
+```mermaid
+flowchart LR
+  A[Authenticated test webhook] --> B[Consent and risk preflight]
+  B -->|Eligible| C[Structured extraction via Groq]
+  B -->|Blocked or clarification| D[Safe response]
+  C --> E[Deterministic matching and scoring]
+  F[Fictional listing inventory] --> E
+  E --> D
+  D --> G[JSON response and simulated handoff flags]
+```
+
+The original PRD's success measures are targets, not achieved business results. Live WhatsApp/Voiceflow ingress, live inventory and media, fallback model, database persistence in the workflow, human alert delivery and pilot measurement remain future integration work. The demo is not production-ready.

@@ -1,0 +1,57 @@
+{
+  "kind": "local deterministic policy and embedded n8n code-node simulation (mocked extraction, no external services)",
+  "cases": {
+    "passed": 40,
+    "total": 40,
+    "failures": []
+  },
+  "smoke": {
+    "passed": 10,
+    "total": 10,
+    "results": [
+      {
+        "name": "deny live mode",
+        "passed": true
+      },
+      {
+        "name": "consent required before LLM",
+        "passed": true
+      },
+      {
+        "name": "provider failure fail closed",
+        "passed": true
+      },
+      {
+        "name": "CA inventory isolated from Ghana",
+        "passed": true
+      },
+      {
+        "name": "reject invented model price and URL",
+        "passed": true
+      },
+      {
+        "name": "score bounds",
+        "passed": true
+      },
+      {
+        "name": "input too large",
+        "passed": true
+      },
+      {
+        "name": "webhook is inactive and requires credentials",
+        "passed": true
+      },
+      {
+        "name": "phone redacted from model request",
+        "passed": true
+      },
+      {
+        "name": "model-supplied PII not used",
+        "passed": true
+      }
+    ]
+  },
+  "live_model": "not run",
+  "n8n_import": "not run",
+  "database": "not run"
+}
